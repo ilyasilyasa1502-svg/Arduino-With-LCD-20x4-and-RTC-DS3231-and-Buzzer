@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "author": "M Ilyas Ibrahim",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-arduino-uno", "id": "uno", "top": 58.2, "left": -0.6, "attrs": {} },
+    { "type": "wokwi-ds1307", "id": "rtc1", "top": -24.6, "left": 374.5, "attrs": {} },
+    {
+      "type": "wokwi-buzzer",
+      "id": "bz1",
+      "top": -122.4,
+      "left": -65.4,
+      "attrs": { "volume": "0.1" }
+    },
+    { "type": "wokwi-lcd2004", "id": "lcd2", "top": -376.04, "left": 121.6, "attrs": {} }
+  ],
+  "connections": [
+    [ "bz1:1", "uno:GND.1", "black", [ "v67.2", "h19.2" ] ],
+    [ "bz1:2", "uno:8", "red", [ "v48", "h18.8" ] ],
+    [ "lcd2:RS", "uno:7", "green", [ "v0" ] ],
+    [ "lcd2:E", "uno:6", "green", [ "v0" ] ],
+    [ "lcd2:D4", "uno:5", "green", [ "v201.6", "h-38.4", "v-9.6" ] ],
+    [ "lcd2:D5", "uno:4", "green", [ "v192", "h-38.3", "v0", "h-9.6" ] ],
+    [ "lcd2:D6", "uno:3", "green", [ "v182.4", "h-47.8" ] ],
+    [ "lcd2:D7", "uno:2", "green", [ "v172.8", "h-47.7" ] ],
+    [ "lcd2:K", "rtc1:GND", "black", [ "v96", "h57.6" ] ],
+    [ "lcd2:A", "rtc1:5V", "red", [ "v38.4", "h28.7", "v163.6" ] ],
+    [ "rtc1:5V", "uno:5V", "red", [ "h-76.8", "v268.4", "h0", "v48", "h-153.6" ] ],
+    [ "rtc1:GND", "uno:GND.3", "black", [ "h-86.4", "v297.6", "h-9.6" ] ],
+    [ "uno:A5", "rtc1:SCL", "green", [ "v9.5", "h71.5", "v-240" ] ],
+    [ "rtc1:SDA", "uno:A4", "green", [ "h-38.4", "v258.9", "h-105.6" ] ]
+  ],
+  "dependencies": {}
+}
